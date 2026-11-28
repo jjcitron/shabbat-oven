@@ -21,6 +21,22 @@ from gehomesdk.erd.values.oven import (
     OvenCookSetting,
 )
 
+
+def load_env_file(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")):
+    """Load KEY=VALUE lines from a private, gitignored .env next to this script (env vars win)."""
+    if not os.path.isfile(path):
+        return
+    with open(path) as fh:
+        for line in fh:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip())
+
+
+load_env_file()
+
 OVEN_TYPES = {
     ErdApplianceType.OVEN,
     ErdApplianceType.ELECTRIC_RANGE,
